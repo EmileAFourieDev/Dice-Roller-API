@@ -1,22 +1,29 @@
 using Microsoft.AspNetCore.Mvc;
+using TESTAPI.Models;
+using Microsoft.EntityFrameworkCore;
 
 [ApiController]
 [Route("api/[controller]")]
 public class DiceRollController : ControllerBase
 {
-    [HttpPost]
-    public IActionResult SaveRoll([FromBody] DiceRoll roll)
-    {
-        // You can save to a database or log here
-        Console.WriteLine($"Received roll: {roll.Roll1} + {roll.Roll2} = {roll.Sum} at {roll.Timestamp}");
-        return Ok();
-    }
-}
+    private readonly AppDbContext _context;
 
-public class DiceRoll
-{
-    public int Roll1 { get; set; }
-    public int Roll2 { get; set; }
-    public int Sum { get; set; }
-    public DateTime Timestamp { get; set; }
+    public DiceRollController(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> SaveRoll([FromBody] DiceRoll roll)
+    {
+        // Log to console
+        Console.WriteLine($"Received roll: {roll.Roll1} + {roll.Roll2} = {roll.Sum} at {roll.Timestamp}");
+
+        // Save to SQL Server
+        _context.DiceRolls.Add(roll);
+        var result = await _context.SaveChangesAsync();
+        Console.WriteLine($"Rows affected: {result}");
+
+        return Ok("Dice roll saved to database.");
+    }
 }

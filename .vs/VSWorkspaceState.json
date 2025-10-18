@@ -1,6 +1,11 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\Dice Roller",
+    "\\Dice Roller\\Dice Roller",
+    "\\Dice Roller\\TestAPI",
+    "\\Dice Roller\\TestAPI\\TESTAPI"
   ],
+  "SelectedNode": "\\Dice Roller\\Dice Roller\\Dice Roller.sln",
   "PreviewInSolutionExplorer": false
 }

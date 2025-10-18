@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TESTAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a4189730e22f89d4ead8b83b48b84d88c861567")]
 [assembly: System.Reflection.AssemblyProductAttribute("TESTAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TESTAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
